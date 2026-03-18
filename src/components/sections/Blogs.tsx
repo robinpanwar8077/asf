@@ -49,73 +49,75 @@ const blogs = [
 
 export default function Blogs() {
   return (
-    <section id="blog" className="py-24 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="section-label mb-2 block"
-        >
-          LATEST INSIGHTS
-        </motion.span>
-        
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="headline-medium mb-16"
-        >
-          Recent Blogs
-        </motion.h2>
+    <section id="blog" className="h-screen flex items-center bg-white overflow-hidden py-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center w-full">
+        <div className="mb-4">
+          <motion.span
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-[10px] font-bold text-purple tracking-[0.2em] uppercase opacity-70 mb-1 block"
+          >
+            LATEST INSIGHTS
+          </motion.span>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-          {blogs.map((post, i) => (
+          <motion.h2
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-2xl lg:text-3xl font-bold text-dark"
+          >
+            Recent Blogs
+          </motion.h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {blogs.slice(0, 3).map((post, i) => (
             <motion.div
               key={post.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.12, duration: 0.6 }}
-              className="text-left group cursor-pointer bg-white rounded-[32px] overflow-hidden border border-gray-100 shadow-sm hover:shadow-2xl hover:shadow-purple/5 transition-all p-2"
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              className="text-left group cursor-pointer bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl hover:shadow-purple/5 transition-all p-2"
             >
-              <div className="relative aspect-[16/10] bg-gray-100 rounded-[28px] overflow-hidden mb-6">
-                <DirectionAwareHover 
+              <div className="relative aspect-[16/9] bg-gray-100 rounded-2xl overflow-hidden mb-3">
+                <DirectionAwareHover
                   imageUrl={post.image}
                   className="w-full h-full"
                   imageClassName="group-hover:scale-110 transition-transform duration-500"
                 >
-                  <p className="font-bold text-xl">{post.title}</p>
-                  <p className="font-normal text-sm">{post.date}</p>
+                  <p className="font-bold text-lg">{post.title}</p>
+                  <p className="font-normal text-xs">{post.date}</p>
                 </DirectionAwareHover>
-                
+
                 {/* Tooltip Overlay */}
-                <div className="absolute top-4 right-4 z-50">
-                   <AnimatedTooltip items={[{
-                     id: post.id,
-                     name: post.date,
-                     designation: post.readTime,
-                     image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=100&auto=format&fit=crop"
-                   }]} />
+                <div className="absolute top-2 right-2 scale-75 z-50">
+                  <AnimatedTooltip items={[{
+                    id: post.id,
+                    name: post.date,
+                    designation: post.readTime,
+                    image: post.image
+                  }]} />
                 </div>
               </div>
-              
-              <div className="px-4 pb-6">
-                <p className="text-gray-400 text-xs font-semibold uppercase tracking-widest mb-3">
+
+              <div className="px-3 pb-4">
+                <p className="text-gray-400 text-[10px] font-semibold uppercase tracking-widest mb-1">
                   {post.date}
                 </p>
-                
-                <h3 className="text-xl font-bold text-dark group-hover:text-purple transition-colors mb-4 line-clamp-2">
+
+                <h3 className="text-base font-bold text-dark group-hover:text-purple transition-colors mb-2 line-clamp-1">
                   {post.title}
                 </h3>
-                
-                <p className="text-gray-500 mb-6 text-sm line-clamp-2 leading-relaxed">
+
+                <p className="text-gray-500 mb-4 text-xs line-clamp-2 leading-relaxed">
                   {post.excerpt}
                 </p>
-                
-                <span className="text-purple font-black uppercase tracking-tighter text-sm flex items-center gap-2 group-hover:gap-4 transition-all">
-                  Read Full Story <span className="text-xl">→</span>
+
+                <span className="text-purple font-black uppercase tracking-tighter text-xs flex items-center gap-2 group-hover:gap-3 transition-all">
+                  Read Full Story <span className="text-lg">→</span>
                 </span>
               </div>
             </motion.div>
@@ -126,10 +128,10 @@ export default function Blogs() {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="mt-20"
+          transition={{ delay: 0.4 }}
+          className="mt-8"
         >
-          <button className="border-2 border-accent text-dark font-black px-12 py-5 rounded-full hover:bg-accent transition-all uppercase tracking-widest text-sm shadow-xl shadow-accent/5">
+          <button className="border-2 border-accent text-dark font-black px-8 py-3 rounded-full hover:bg-accent transition-all uppercase tracking-widest text-xs shadow-lg shadow-accent/5">
             Show More
           </button>
         </motion.div>

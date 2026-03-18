@@ -63,7 +63,7 @@ export default function ContactFooter() {
   return (
     <div id="contact">
       {/* === CONTACT BAND === */}
-      <section className="relative bg-[#1A1A1A] overflow-hidden">
+      <section className="relative h-screen bg-[#1A1A1A] overflow-hidden">
         {/* Animated beams background */}
         <BackgroundBeamsWithCollision className="absolute inset-0 z-0">
           <div />
@@ -74,27 +74,27 @@ export default function ContactFooter() {
           <Meteors number={18} />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 h-full flex flex-col justify-center">
           {/* Section Header */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-8"
           >
-            <span className="text-accent text-xs font-bold uppercase tracking-[0.3em] mb-4 block">
+            <span className="text-accent text-[10px] font-bold uppercase tracking-[0.3em] mb-2 block">
               START YOUR TRANSFORMATION
             </span>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-4 tracking-tight">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-white mb-2 tracking-tight">
               Get In Touch!
             </h2>
-            <p className="text-gray-400 text-lg max-w-xl mx-auto">
-              Ready to begin your transformation? Schedule a free consultation with our team today.
+            <p className="text-gray-400 text-sm max-w-lg mx-auto leading-relaxed">
+              Ready to begin? Schedule a free consultation today.
             </p>
           </motion.div>
 
           {/* Two Column Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-center">
             {/* Left: Logo + Contact Details */}
             <motion.div
               initial={{ opacity: 0, x: -40 }}
@@ -103,16 +103,16 @@ export default function ContactFooter() {
               transition={{ duration: 0.7 }}
             >
               {/* Logo */}
-              <div className="mb-10">
-                <span className="text-3xl font-black tracking-tight">
+              <div className="mb-6">
+                <span className="text-2xl font-black tracking-tight">
                   <span className="text-white">ASF</span>
                   <span className="text-accent"> Fitness</span>
                 </span>
-                <p className="text-gray-400 mt-2 text-sm">High Performance. Real Results.</p>
+                <p className="text-gray-400 mt-1 text-xs">High Performance. Real Results.</p>
               </div>
 
               {/* Contact Details */}
-              <div className="space-y-6 mb-10">
+              <div className="space-y-4 mb-6">
                 {contactDetails.map((item, i) => (
                   <motion.div
                     key={item.label}
@@ -122,19 +122,19 @@ export default function ContactFooter() {
                     transition={{ delay: i * 0.1 }}
                     className="flex items-start gap-4"
                   >
-                    <div className="bg-accent/10 p-2.5 rounded-xl flex-shrink-0">
-                      <item.icon className="w-5 h-5 text-accent" />
+                    <div className="bg-accent/10 p-2 rounded-xl flex-shrink-0">
+                      <item.icon className="w-4 h-4 text-accent" />
                     </div>
                     <div>
-                      <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold mb-0.5">{item.label}</p>
-                      <p className="text-white text-sm font-medium">{item.value}</p>
+                      <p className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold mb-0.5">{item.label}</p>
+                      <p className="text-white text-xs font-medium">{item.value}</p>
                     </div>
                   </motion.div>
                 ))}
               </div>
 
               {/* Social Links */}
-              <div className="flex gap-4">
+              <div className="flex gap-3">
                 {socialLinks.map((s, i) => (
                   <motion.a
                     key={s.label}
@@ -145,11 +145,11 @@ export default function ContactFooter() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.4 + i * 0.1, type: 'spring', stiffness: 200 }}
-                    whileHover={{ scale: 1.15, y: -3 }}
-                    className="bg-white/5 hover:bg-accent/20 border border-white/10 hover:border-accent/40 p-3 rounded-xl text-gray-400 hover:text-accent transition-all duration-200"
+                    whileHover={{ scale: 1.1, y: -2 }}
+                    className="bg-white/5 hover:bg-accent/20 border border-white/10 hover:border-accent/40 p-2.5 rounded-xl text-gray-400 hover:text-accent transition-all duration-200"
                     aria-label={s.label}
                   >
-                    <s.icon className="w-5 h-5" />
+                    <s.icon className="w-4 h-4" />
                   </motion.a>
                 ))}
               </div>
@@ -161,7 +161,7 @@ export default function ContactFooter() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-sm"
+              className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm"
             >
               {submitted ? (
                 <motion.div
@@ -174,71 +174,72 @@ export default function ContactFooter() {
                   <p className="text-gray-400">We'll get back to you within 24 hours.</p>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                   {/* Text fields with stagger */}
                   {formFields.map((field, i) => (
                     <motion.div
                       key={field.id}
-                      initial={{ opacity: 0, y: 20 }}
+                      initial={{ opacity: 0, y: 15 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{ delay: 0.1 + i * 0.1 }}
-                      className="space-y-2"
+                      transition={{ delay: 0.1 + i * 0.08 }}
+                      className="space-y-1.5"
                     >
-                      <Label htmlFor={field.id}>{field.label}</Label>
+                      <Label htmlFor={field.id} className="text-[11px] font-bold uppercase tracking-wider text-gray-400">{field.label}</Label>
                       <Input
                         id={field.id}
                         type={field.type}
                         placeholder={field.placeholder}
+                        className="h-10 text-xs"
                         {...register(field.id as keyof FormData)}
                       />
                       {errors[field.id as keyof FormData] && (
-                        <p className="text-red-400 text-xs">{errors[field.id as keyof FormData]?.message}</p>
+                        <p className="text-red-400 text-[10px]">{errors[field.id as keyof FormData]?.message}</p>
                       )}
                     </motion.div>
                   ))}
 
                   {/* Textarea */}
                   <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.4 }}
-                    className="space-y-2"
+                    transition={{ delay: 0.35 }}
+                    className="space-y-1.5"
                   >
                     <div className="flex justify-between items-center">
-                      <Label htmlFor="message">Message</Label>
-                      <span className="text-xs text-gray-500">{charCount}/180</span>
+                      <Label htmlFor="message" className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Message</Label>
+                      <span className="text-[10px] text-gray-500">{charCount}/180</span>
                     </div>
                     <textarea
                       id="message"
-                      rows={4}
+                      rows={2}
                       maxLength={180}
                       placeholder="Tell us about your goals..."
                       {...register('message')}
                       onChange={(e) => setCharCount(e.target.value.length)}
-                      className="w-full bg-zinc-800 text-white rounded-md px-3 py-2 text-sm border-none placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 resize-none transition duration-300"
+                      className="w-full bg-zinc-800 text-white rounded-md px-3 py-2 text-xs border-none placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 resize-none transition duration-300"
                     />
-                    {errors.message && <p className="text-red-400 text-xs">{errors.message.message}</p>}
+                    {errors.message && <p className="text-red-400 text-[10px]">{errors.message.message}</p>}
                   </motion.div>
 
                   {/* Send Button */}
                   <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.5 }}
+                    transition={{ delay: 0.45 }}
                   >
                     <MovingBorderButton
                       as="button"
                       type="submit"
                       disabled={isSubmitting}
                       borderRadius="2rem"
-                      containerClassName="h-14 w-full"
-                      className="bg-accent text-dark font-bold text-sm tracking-wider flex items-center gap-2 justify-center"
+                      containerClassName="h-12 w-full"
+                      className="bg-accent text-dark font-bold text-xs tracking-wider flex items-center gap-2 justify-center"
                       borderClassName="bg-[radial-gradient(var(--accent)_40%,transparent_60%)]"
                     >
-                      <Send className="w-4 h-4" />
+                      <Send className="w-3.5 h-3.5" />
                       {isSubmitting ? 'Sending...' : 'Send Message'}
                     </MovingBorderButton>
                   </motion.div>

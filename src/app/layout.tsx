@@ -1,9 +1,19 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Playfair_Display, Montserrat } from 'next/font/google'
 import './globals.css'
 import LenisProvider from '@/components/LenisProvider'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const playfair = Playfair_Display({ 
+  subsets: ['latin'], 
+  variable: '--font-playfair',
+  display: 'swap'
+})
+
+const montserrat = Montserrat({ 
+  subsets: ['latin'], 
+  variable: '--font-montserrat',
+  display: 'swap'
+})
 
 export const metadata: Metadata = {
   title: 'ASF Health & Fitness | Performance for Entrepreneurs',
@@ -17,7 +27,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.variable} font-sans antialiased text-dark bg-white`}>
+      <body className={`${playfair.variable} ${montserrat.variable} font-sans antialiased text-dark bg-white`}>
         <LenisProvider>
           {children}
         </LenisProvider>

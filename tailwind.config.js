@@ -8,18 +8,20 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          DEFAULT: '#3D1D6B',
+          DEFAULT: '#552583',
           foreground: '#FFFFFF',
         },
         accent: {
-          DEFAULT: '#E5D000',
+          DEFAULT: '#f1ff03',
           foreground: '#000000',
         },
         background: '#FFFFFF',
         dark: '#1A1A1A',
+        purple: '#552583',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'sans-serif'],
+        heading: ['var(--font-playfair)', 'serif'],
+        sans: ['var(--font-montserrat)', 'sans-serif'],
       },
       animation: {
         spotlight: "spotlight 2s ease .75s 1 forwards",

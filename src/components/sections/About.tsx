@@ -6,9 +6,10 @@ import { AnimatedTooltip } from "@/components/ui/AnimatedTooltip";
 import { CardSpotlight } from "@/components/ui/CardSpotlight";
 
 const checklist = [
-  "Private Personal Training Studio",
-  "Group Exercise Studios",
-  "Variety of Locker Rooms",
+  "Private Personal Training",
+  "Group Exercise Sessions",
+  "Yoga & Strength Training",
+  "Cardio & Physical Conditioning",
 ];
 
 const teamTooltip = [
@@ -22,9 +23,9 @@ const teamTooltip = [
 
 export default function About() {
   return (
-    <section id="about" className="py-24 bg-white overflow-hidden">
+    <section id="about" className="min-h-screen flex items-center bg-white overflow-hidden py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
 
           {/* Left: Global Wellness Yacht Imagery */}
           <motion.div
@@ -32,7 +33,7 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="relative h-[400px] md:h-[650px] w-full"
+            className="relative h-[250px] md:h-[450px] lg:h-[650px] w-full"
           >
             <div className="w-full h-full bg-gray-100 rounded-3xl overflow-hidden shadow-2xl relative border border-gray-100">
               <img
@@ -70,14 +71,14 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="mt-12 lg:mt-0"
+            className="mt-8 lg:mt-0"
           >
-            <span className="section-label mb-4">ABOUT ASF</span>
+            <span className="section-label mb-4">ABOUT US</span>
 
             <div className="relative">
-              <h2 className="headline-medium mb-6">
-                We Will Give You <span className="relative inline-block whitespace-nowrap">
-                  Strength and Health
+              <h2 className="headline-medium mb-4">
+                Elevate Your <span className="relative inline-block whitespace-nowrap">
+                  Well-being
                   <motion.svg
                     initial={{ pathLength: 0 }}
                     whileInView={{ pathLength: 1 }}
@@ -99,19 +100,16 @@ export default function About() {
               </h2>
             </div>
 
-            <div className="space-y-6 text-gray-600 text-lg leading-relaxed mb-10">
+            <div className="space-y-4 text-gray-600 text-base leading-relaxed mb-6">
               <p>
-                Based in Dubai, our team specializes in empowering entrepreneurs to enhance their energy levels, mental clarity, and physical fitness, enabling them to perform at their peak in every area of life.
+                ASF Health & Fitness is a dedicated fitness and wellness team based in Dubai, specialising in helping entrepreneurs and busy professionals elevate their physical and mental well-being. With over a decade of experience, we focus on tailored fitness strategies that enhance energy, mental clarity, resilience, and overall vitality — all designed to help you perform at your peak in every area of life.
               </p>
               <p>
-                We understand the unique challenges faced by entrepreneurs. That&apos;s why we provide tailored health and fitness strategies designed to support long-term vitality, productivity, and resilience.
-              </p>
-              <p>
-                Our approach is rooted in the belief that a healthy body and mind form the foundation for effective leadership, innovation, and growth. When entrepreneurs prioritize their health, they unlock new levels of focus, creativity, and performance.
+                At ASF, we believe that a strong body and a sharp mind are the true foundations of leadership, creativity, and personal success. By combining personalised coaching with functional training methods, we empower our clients to unlock new levels of performance, confidence, and well-being.
               </p>
             </div>
 
-            <div className="flex flex-col gap-y-4 mb-12">
+            <div className="flex flex-col gap-y-2 mb-8">
               {checklist.map((item, i) => (
                 <motion.div
                   key={item}

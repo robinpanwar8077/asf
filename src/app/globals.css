@@ -6,8 +6,17 @@
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 255, 255, 255;
   --background-end-rgb: 255, 255, 255;
-  --primary: #3D1D6B;
-  --accent: #E5D000;
+  --primary: #552583;
+  --accent: #f1ff03;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-playfair), serif;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-montserrat), sans-serif;
+  @apply font-bold;
 }
 
 /* Dark mode is explicitly disabled — brand uses white background only */
@@ -40,10 +49,10 @@ html.lenis {
 }
 
 /* Custom Utilities */
-.text-purple { color: #3D1D6B; }
-.bg-purple { background-color: #3D1D6B; }
-.text-yellow { color: #E5D000; }
-.bg-yellow { background-color: #E5D000; }
+.text-purple { color: #552583; }
+.bg-purple { background-color: #552583; }
+.text-yellow { color: #f1ff03; }
+.bg-yellow { background-color: #f1ff03; }
 
 .section-label {
   @apply text-purple font-medium uppercase tracking-widest text-sm mb-4;

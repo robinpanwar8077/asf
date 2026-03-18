@@ -47,7 +47,7 @@ export default function Navbar() {
         animate={{ y: isVisible ? 0 : -100, opacity: isVisible ? 1 : 0 }}
         transition={{ duration: 0.5, ease: 'easeInOut' }}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200 transition-all duration-300",
+          "fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-md border-b border-white/10 transition-all duration-300",
           !isVisible && "pointer-events-none"
         )}
       >
@@ -73,7 +73,7 @@ export default function Navbar() {
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + i * 0.08, duration: 0.5 }}
-                  className="text-sm font-semibold text-dark hover:text-purple transition-colors"
+                  className="text-sm font-semibold text-white/90 hover:text-accent transition-colors"
                 >
                   {link.name}
                 </motion.a>
@@ -81,9 +81,9 @@ export default function Navbar() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.97 }}
-                className="bg-purple text-white px-6 py-3 rounded-full text-sm font-bold shadow-lg hover:shadow-purple/20 transition-all"
+                className="bg-accent text-dark px-6 py-3 rounded-full text-sm font-bold shadow-lg hover:shadow-accent/20 transition-all"
               >
-                Register Your Interest
+                <a href='#contact'>   Register Your Interest</a>
               </motion.button>
             </div>
 
@@ -91,7 +91,7 @@ export default function Navbar() {
             <div className="lg:hidden flex items-center">
               <button
                 onClick={() => setIsOpen(true)}
-                className="p-2 text-dark hover:text-purple transition-colors"
+                className="p-2 text-white hover:text-accent transition-colors"
               >
                 <Menu size={28} />
               </button>
@@ -119,7 +119,7 @@ export default function Navbar() {
               className="fixed top-0 right-0 bottom-0 w-full sm:w-[360px] bg-white z-[70] shadow-2xl p-8 flex flex-col"
             >
               <div className="flex justify-between items-center mb-12">
-                <span className="text-xl font-bold text-yellow">ASF</span>
+                <span className="text-xl font-bold text-accent">ASF</span>
                 <button onClick={() => setIsOpen(false)} className="p-2 text-dark">
                   <X size={28} />
                 </button>
@@ -136,7 +136,7 @@ export default function Navbar() {
                     {link.name}
                   </a>
                 ))}
-                <button className="mt-4 bg-purple text-white px-6 py-4 rounded-full text-sm font-bold shadow-lg">
+                <button className="mt-4 bg-accent text-dark px-6 py-4 rounded-full text-sm font-bold shadow-lg">
                   Register Your Interest
                 </button>
               </div>

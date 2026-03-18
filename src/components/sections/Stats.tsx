@@ -32,11 +32,11 @@ export default function Stats() {
             >
               <div className="text-accent text-5xl md:text-7xl font-black mb-4 flex items-baseline">
                 {inView ? (
-                  <CountUp 
-                    start={0} 
-                    end={stat.value} 
-                    duration={3} 
-                    suffix={stat.suffix} 
+                  <CountUp
+                    start={0}
+                    end={stat.value}
+                    duration={3}
+                    suffix={stat.suffix}
                   />
                 ) : (
                   <span>0{stat.suffix}</span>
